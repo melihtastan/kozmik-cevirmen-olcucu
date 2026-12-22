@@ -1,0 +1,121 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isOwner(ownerUid) {
+      return isSignedIn() && request.auth.uid == ownerUid;
+    }
+
+    function isSubmissionOwner(subId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/submissions/$(subId))
+        && get(/databases/$(database)/documents/submissions/$(subId)).data.owner_uid == request.auth.uid;
+    }
+
+    function isSubmissionDraft(subId) {
+      return exists(/databases/$(database)/documents/submissions/$(subId))
+        && get(/databases/$(database)/documents/submissions/$(subId)).data.status == 'draft';
+    }
+
+    function validSubmissionCreate() {
+      return isSignedIn()
+        && request.resource.data.owner_uid == request.auth.uid
+        && request.resource.data.status == 'draft'
+        && request.resource.data.current_stage in [1, 2, 3, 4]
+        && !('assigned_tier' in request.resource.data)
+        && !('document_craft_score' in request.resource.data);
+    }
+
+    function validSubmissionCandidateUpdate() {
+      let unchangedOwner = request.resource.data.owner_uid == resource.data.owner_uid;
+      let wasDraft = resource.data.status == 'draft';
+      let validNextStatus = request.resource.data.status in ['draft', 'pending'];
+      let validStage = request.resource.data.current_stage in [1, 2, 3, 4];
+      let protectedFieldsUnchanged =
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'owner_uid',
+          'assigned_tier',
+          'document_craft_score',
+          'created_at'
+        ]);
+      return isOwner(resource.data.owner_uid)
+        && wasDraft
+        && unchangedOwner
+        && validNextStatus
+        && validStage
+        && protectedFieldsUnchanged;
+    }
+
+    // Sınav soruları (Bölüm 2, 3, 4) — adaylar yalnızca aktif soruları okuyabilir.
+    // Beklenen format kuralları burada tutulmaz ("Bir Kez Söyle" kuralı).
+    match /questions/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Beklenen format & denetim kuralları — yalnızca admin okuyup yazabilir.
+    match /question_rules/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // Yetkili yönetici UID listesi — yalnızca Firebase Console üzerinden yönetilir.
+    match /admins/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Aday başvuruları
+    match /submissions/{subId} {
+      allow create: if validSubmissionCreate();
+      allow read: if isAdmin() || isOwner(resource.data.owner_uid);
+      allow update: if isAdmin() || validSubmissionCandidateUpdate();
+      allow delete: if isAdmin();
+
+      // Soru bazlı yanıtlar (1 MB belge limitini aşmamak için alt koleksiyon)
+      match /answers/{qId} {
+        allow read: if isAdmin() || isSubmissionOwner(subId);
+        allow create, update: if isAdmin() || (
+          isSubmissionOwner(subId)
+          && isSubmissionDraft(subId)
+          && request.resource.data.question_id == qId
+          && request.resource.data.stage in [2, 3, 4]
+        );
+        allow delete: if isAdmin();
+      }
+    }
+
+    // Admin puanlama rubriği, seviye ataması ve iç notlar — yalnızca admin.
+    match /reviews/{subId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Zorunlu davet kodları — aday bildiği tek kodu get ile doğrulayabilir ama listeleyemez.
+    match /invite_codes/{code} {
+      allow get: if isSignedIn();
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.active == true
+        && (resource.data.max_uses == null || resource.data.used_count < resource.data.max_uses)
+        && request.resource.data.used_count == resource.data.used_count + 1
+        && request.resource.data.code == resource.data.code
+        && request.resource.data.active == resource.data.active
+        && request.resource.data.max_uses == resource.data.max_uses
+      );
+    }
+
+    // Varsayılan: tanımlanmayan tüm yolları reddet.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

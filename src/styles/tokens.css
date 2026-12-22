@@ -1,0 +1,235 @@
+/* ============================================================================
+ * Design Tokens — Çizgi Roman Çevirmen Değerlendirme Platformu
+ * Anti-Slop Sistem: Letterboxd Çekirdeği + Discord Kontrast Kartları +
+ * LinkedIn/Pinterest Taksonomi Chip'leri — ~265° Morumsu Koyu Atmosfer
+ * ============================================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* --------------------------------------------------------------------------
+   * Yüzeyler (Tek-Hue Morumsu Koyu Merdiven — ~265° menekşe/erik)
+   * Letterboxd #12161a / #14181c / #283038 / #2c3440 → koyu mor nötrler
+   * -------------------------------------------------------------------------- */
+  --bg-well: #0d0a14;          /* Çökük çizgi roman panel yuvası, Lightbox zemini */
+  --bg-canvas: #13101b;        /* Ana açık tuval — başlıklar ve bölümler burada oturur */
+  --bg-surface: #1b1626;       /* Hafif yükseltilmiş ince yüzey */
+  --bg-elevated: #241e33;      /* Toolbar, dialog, input yüzeyi */
+  --bg-panel-tint: #2d2344;    /* Vurgulu şerit / ikincil buton dolgusu */
+  --bg-panel-hover: #3b2f57;   /* İkincil buton hover yüzeyi */
+  --bg-midnight: #24173f;      /* Discord derin moru — yalnızca özel vurgu bantlarında */
+  --border-subtle: #2b243d;    /* 1px yatay bölüm hairline'ı */
+  --border-strong: #42375c;    /* Etkileşimli alan/chip kenarlığı */
+  --bg-scrim: rgba(13, 10, 20, 0.72); /* Modal / Lightbox / panel hover scrim */
+
+  /* --------------------------------------------------------------------------
+   * 4 Basamaklı Mor Marka Merdiveni (Letterboxd 4-green ladder disiplini)
+   * -------------------------------------------------------------------------- */
+  --brand-tag: #b794ff;        /* Yalnızca 3px panel focus outline, aktif nokta/çizgi ve ikon işareti */
+  --brand-primary: #6d4aff;    /* Birincil CTA resting fill (#FFFFFF metin ile) */
+  --brand-hover: #8162ff;      /* Birincil CTA hover */
+  --brand-active: #5735e5;     /* Birincil CTA pressed */
+  --brand-shadow: #3b1fa8;     /* 1px letterpress text-shadow rengi */
+  --brand-glow: rgba(109, 74, 255, 0.18); /* Bastırılmış odak uyumluluk tokenı */
+
+  /* --------------------------------------------------------------------------
+   * Ayrı Link Mavisi (Mor CTA ile asla çakışmaz — Letterboxd kuralı)
+   * -------------------------------------------------------------------------- */
+  --link-rest: #d6e8ff;
+  --link-hover: #58b8ff;
+  --link-active: #3898ec;
+  --focus-ring: rgba(56, 152, 236, 0.9);
+
+  /* --------------------------------------------------------------------------
+   * Metin (Tek-Hue Morumsu Ink Merdiveni)
+   * -------------------------------------------------------------------------- */
+  --ink-heading: #f5f2fa;      /* Başlıklar, güçlü kontrast metni */
+  --ink-high-contrast: #e6e0f0;/* Aktif nav & ikincil buton metni */
+  --ink-strong: #ccc3de;       /* Yükseltilmiş yüzeylerde güçlü gövde metni */
+  --ink-body: #b3a7c9;         /* Standart okuma metni */
+  --ink-medium: #9c90b3;       /* Düşük kontrast gövde metni */
+  --ink-muted: #84789c;        /* Meta veriler, zaman bilgisi, yardımcı notlar */
+  --ink-subtle: #665c7d;       /* Pasif etiketler, yer tutucular */
+
+  /* --------------------------------------------------------------------------
+   * Discord Kontrast Tokenları (Yalnızca Wrapped Özet Kartı için solid bloklar)
+   * -------------------------------------------------------------------------- */
+  --archetype-archivist-solid: #1d4ed8;
+  --archetype-archivist-deep: #1e3a8a;
+  --archetype-archivist-ink: #f5f2fa;
+  --archetype-archivist-accent: #93c5fd;
+
+  --archetype-balanced-solid: #5b38ed;
+  --archetype-balanced-deep: #24173f;
+  --archetype-balanced-ink: #ffffff;
+  --archetype-balanced-accent: #c4b5fd;
+
+  --archetype-localizer-solid: #ffcdee; /* Discord signature pink */
+  --archetype-localizer-deep: #f8b4de;
+  --archetype-localizer-ink: #120d1b;
+  --archetype-localizer-accent: #dc4195;
+
+  --archetype-hybrid-solid: #57f287;    /* Discord signature spring green */
+  --archetype-hybrid-deep: #3fd96f;
+  --archetype-hybrid-ink: #0e1f14;
+  --archetype-hybrid-accent: #15803d;
+
+  /* Küçük etiket / rozet uyumluluk tokenları */
+  --archetype-archivist: #93c5fd;
+  --archetype-archivist-bg: #172554;
+
+  --archetype-balanced: #c4b5fd;
+  --archetype-balanced-bg: #24173f;
+
+  --archetype-localizer: #f9a8d4;
+  --archetype-localizer-bg: #461230;
+
+  --archetype-hybrid: #57f287;
+  --archetype-hybrid-bg: #0e2f1c;
+
+  /* --------------------------------------------------------------------------
+   * Anlamsal (Semantic) Renkler
+   * -------------------------------------------------------------------------- */
+  --semantic-success: #57f287;
+  --semantic-success-solid: #2e8b57;
+  --semantic-success-bg: rgba(87, 242, 135, 0.12);
+
+  --semantic-warning: #f5b942;
+  --semantic-warning-bg: rgba(245, 185, 66, 0.12);
+
+  --semantic-error: #f05264;
+  --semantic-error-bg: rgba(240, 82, 100, 0.12);
+
+  --semantic-info: #58b8ff;
+  --semantic-info-bg: rgba(88, 184, 255, 0.12);
+
+  /* --------------------------------------------------------------------------
+   * Üçlü Tipografi Ayrımı (Letterboxd Discipline)
+   * -------------------------------------------------------------------------- */
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --------------------------------------------------------------------------
+   * Scoped Keskin Köşeler (Her şeyi 16px yuvarlatma!)
+   * -------------------------------------------------------------------------- */
+  --radius-none: 0px;
+  --radius-poster: 2px;        /* Çizgi roman panel çerçevesi & mini meta etiketi */
+  --radius-control: 3px;       /* İkincil buton, input, kompakt araçlar */
+  --radius-button: 4px;        /* Birincil CTA butonu (Letterboxd!) */
+  --radius-panel: 8px;         /* Diyaloglar, editör, standart paneller */
+  --radius-module: 8px;        /* Kartlar — keskinleştirilmiş editoryal modül */
+  --radius-pill: 24px;         /* LinkedIn/Pinterest taksonomi & filtre chip'leri */
+  --radius-full: 9999px;       /* Avatarlar ve minimal durum noktaları */
+
+  /* Geriye dönük uyumluluk aliasları (yeni keskin değerlere eşlenmiş) */
+  --radius-card: 8px;
+  --radius-lightbox: 8px;
+  --radius-input: 3px;
+
+  /* --------------------------------------------------------------------------
+   * Yerleşim & İki Katmanlı Gölgeler (Letterboxd)
+   * -------------------------------------------------------------------------- */
+  --header-height: 72px;
+  --shadow-poster: 0 2px 8px rgba(19, 16, 27, 0.125), 0 6px 18px rgba(0, 0, 0, 0.25);
+  --shadow-modal: 0 20px 56px rgba(0, 0, 0, 0.45);
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* ============================================================================
+ * Tailwind CSS v4 @theme Eşlemeleri
+ * ============================================================================ */
+@theme inline {
+  /* Yüzeyler */
+  --color-well: var(--bg-well);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-panel-tint: var(--bg-panel-tint);
+  --color-panel-hover: var(--bg-panel-hover);
+  --color-midnight: var(--bg-midnight);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  /* Marka */
+  --color-brand-tag: var(--brand-tag);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-active: var(--brand-active);
+  --color-brand-shadow: var(--brand-shadow);
+  --color-brand-glow: var(--brand-glow);
+
+  /* Link */
+  --color-link-rest: var(--link-rest);
+  --color-link-hover: var(--link-hover);
+  --color-link-active: var(--link-active);
+
+  /* Metin */
+  --color-ink-heading: var(--ink-heading);
+  --color-ink-high-contrast: var(--ink-high-contrast);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-body: var(--ink-body);
+  --color-ink-medium: var(--ink-medium);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+
+  /* Arketip (Solid + Etiket) */
+  --color-archetype-archivist: var(--archetype-archivist);
+  --color-archetype-archivist-bg: var(--archetype-archivist-bg);
+  --color-archetype-archivist-solid: var(--archetype-archivist-solid);
+  --color-archetype-archivist-deep: var(--archetype-archivist-deep);
+  --color-archetype-archivist-ink: var(--archetype-archivist-ink);
+  --color-archetype-archivist-accent: var(--archetype-archivist-accent);
+
+  --color-archetype-balanced: var(--archetype-balanced);
+  --color-archetype-balanced-bg: var(--archetype-balanced-bg);
+  --color-archetype-balanced-solid: var(--archetype-balanced-solid);
+  --color-archetype-balanced-deep: var(--archetype-balanced-deep);
+  --color-archetype-balanced-ink: var(--archetype-balanced-ink);
+  --color-archetype-balanced-accent: var(--archetype-balanced-accent);
+
+  --color-archetype-localizer: var(--archetype-localizer);
+  --color-archetype-localizer-bg: var(--archetype-localizer-bg);
+  --color-archetype-localizer-solid: var(--archetype-localizer-solid);
+  --color-archetype-localizer-deep: var(--archetype-localizer-deep);
+  --color-archetype-localizer-ink: var(--archetype-localizer-ink);
+  --color-archetype-localizer-accent: var(--archetype-localizer-accent);
+
+  --color-archetype-hybrid: var(--archetype-hybrid);
+  --color-archetype-hybrid-bg: var(--archetype-hybrid-bg);
+  --color-archetype-hybrid-solid: var(--archetype-hybrid-solid);
+  --color-archetype-hybrid-deep: var(--archetype-hybrid-deep);
+  --color-archetype-hybrid-ink: var(--archetype-hybrid-ink);
+  --color-archetype-hybrid-accent: var(--archetype-hybrid-accent);
+
+  /* Anlamsal */
+  --color-success: var(--semantic-success);
+  --color-success-solid: var(--semantic-success-solid);
+  --color-success-bg: var(--semantic-success-bg);
+  --color-warning: var(--semantic-warning);
+  --color-warning-bg: var(--semantic-warning-bg);
+  --color-error: var(--semantic-error);
+  --color-error-bg: var(--semantic-error-bg);
+  --color-info: var(--semantic-info);
+  --color-info-bg: var(--semantic-info-bg);
+
+  /* Tipografi */
+  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Köşe Yarıçapları */
+  --radius-none: var(--radius-none);
+  --radius-poster: var(--radius-poster);
+  --radius-control: var(--radius-control);
+  --radius-button: var(--radius-button);
+  --radius-panel: var(--radius-panel);
+  --radius-module: var(--radius-module);
+  --radius-pill: var(--radius-pill);
+  --radius-full: var(--radius-full);
+  --radius-card: var(--radius-card);
+  --radius-lightbox: var(--radius-lightbox);
+  --radius-input: var(--radius-input);
+}

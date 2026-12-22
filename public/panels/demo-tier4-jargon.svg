@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-label="Bilimkurgu ve hukuk temalı üç panelli çizgi roman sayfası">
+  <defs>
+    <linearGradient id="t4Bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1221" />
+      <stop offset="100%" stop-color="#1E1B3A" />
+    </linearGradient>
+    <linearGradient id="t4Bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09192F" />
+      <stop offset="100%" stop-color="#0E223D" />
+    </linearGradient>
+    <linearGradient id="t4Bg3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#120E24" />
+      <stop offset="50%" stop-color="#1D1230" />
+      <stop offset="100%" stop-color="#0D172A" />
+    </linearGradient>
+    <radialGradient id="dialGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.7" />
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="t4Clip1">
+      <rect x="16" y="16" width="528" height="332" rx="4" />
+    </clipPath>
+    <clipPath id="t4Clip2">
+      <rect x="560" y="16" width="384" height="332" rx="4" />
+    </clipPath>
+    <clipPath id="t4Clip3">
+      <rect x="16" y="364" width="928" height="240" rx="4" />
+    </clipPath>
+  </defs>
+
+  <!-- Page Gutter -->
+  <rect x="0" y="0" width="960" height="620" fill="#04060C" />
+
+  <!-- PANEL 1: Orbital Tribunal + Monitor + Split Balloon -->
+  <g clip-path="url(#t4Clip1)">
+    <rect x="16" y="16" width="528" height="332" fill="url(#t4Bg1)" />
+
+    <!-- Tribunal Pillars -->
+    <g fill="#0F172A" opacity="0.65">
+      <rect x="34" y="16" width="28" height="332" />
+      <rect x="498" y="16" width="28" height="332" />
+    </g>
+
+    <!-- Diegetic CRT Monitor -->
+    <g transform="translate(342, 214)">
+      <rect x="0" y="0" width="178" height="82" rx="6" fill="#05131F" stroke="#38BDF8" stroke-width="2.5" />
+      <rect x="6" y="6" width="166" height="70" rx="3" fill="#072235" />
+      <!-- Waveform -->
+      <polyline points="14,56 34,54 48,46 62,60 80,50 98,38 118,52 138,44 162,48" fill="none" stroke="#22D3EE" stroke-width="2" />
+      <!-- Monitor Text -->
+      <text x="16" y="26" font-family="'Courier New', monospace" font-weight="700" font-size="11.5" fill="#FDE047">TIMELINE DRIFT: 0.04%</text>
+      <text x="16" y="68" font-family="'Courier New', monospace" font-size="9.5" fill="#67E8F9">SECTOR VII // LOG 418</text>
+    </g>
+
+    <!-- Tribunal Judge Figure -->
+    <g transform="translate(22, 178)">
+      <path d="M0 176 L16 86 C26 62 50 52 78 52 C108 52 130 66 138 94 L152 176 Z" fill="#090D18" stroke="#6366F1" stroke-width="2" />
+      <path d="M44 58 L78 86 L112 58" fill="none" stroke="#EF4444" stroke-width="3" />
+      <ellipse cx="78" cy="34" rx="24" ry="28" fill="#1E293B" stroke="#94A3B8" stroke-width="2" />
+      <!-- Gavel / Data Tablet -->
+      <rect x="128" y="102" width="44" height="58" rx="4" fill="#111827" stroke="#38BDF8" stroke-width="2" />
+    </g>
+
+    <!-- Split Balloon Part A -->
+    <g>
+      <path d="M36 44 C36 30 48 26 68 26 L364 26 C386 26 398 36 398 54 L398 112 C398 128 386 138 366 138 L142 138 L114 174 L118 138 L68 138 C48 138 36 128 36 110 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" stroke-linejoin="round" />
+      <text x="217" y="56" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="14.5" fill="#0F172A">UNDER ARTICLE 9 OF THE TEMPORAL</text>
+      <text x="217" y="80" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="14.5" fill="#0F172A">ACCORD, THIS <tspan fill="#EF4444" font-weight="900">RETROACTIVE</tspan></text>
+      <text x="217" y="104" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="14.5" fill="#0F172A">ANNEXATION IS <tspan font-weight="900" font-style="italic">NULL AND VOID</tspan>.</text>
+    </g>
+
+    <!-- Connector between split balloons -->
+    <path d="M324 132 L346 156 L360 156 L338 132 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" />
+    <path d="M326 130 L340 130 L358 152 L344 152 Z" fill="#FFFFFF" />
+
+    <!-- Split Balloon Part B -->
+    <g>
+      <rect x="200" y="148" width="320" height="54" rx="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" />
+      <text x="360" y="172" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="13.5" fill="#0F172A">--UNLESS YOUR VARIANT WAIVES</text>
+      <text x="360" y="191" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="13.5" fill="#0F172A">CAUSAL SOVEREIGNTY.</text>
+    </g>
+  </g>
+  <rect x="16" y="16" width="528" height="332" rx="4" fill="none" stroke="#E2E8F0" stroke-width="2.5" />
+
+  <!-- PANEL 2: Philosopher-Jurist & Ontological Node Graph -->
+  <g clip-path="url(#t4Clip2)">
+    <rect x="560" y="16" width="384" height="332" fill="url(#t4Bg2)" />
+
+    <!-- Glowing Node Diagram -->
+    <g stroke="#3B82F6" stroke-width="1.8" opacity="0.7">
+      <line x1="628" y1="220" x2="704" y2="188" />
+      <line x1="704" y1="188" x2="764" y2="236" />
+      <line x1="628" y1="220" x2="684" y2="292" />
+      <line x1="704" y1="188" x2="684" y2="292" />
+      <line x1="764" y1="236" x2="684" y2="292" />
+    </g>
+    <g fill="#60A5FA">
+      <circle cx="628" cy="220" r="8" />
+      <circle cx="704" cy="188" r="10" fill="#93C5FD" />
+      <circle cx="764" cy="236" r="7" />
+      <circle cx="684" cy="292" r="9" />
+    </g>
+
+    <!-- Jurist Silhouette -->
+    <g transform="translate(794, 152)">
+      <path d="M-12 204 L6 96 C12 72 34 62 58 62 C86 62 104 76 110 108 L122 204 Z" fill="#060E1F" stroke="#3B82F6" stroke-width="2" />
+      <ellipse cx="56" cy="36" rx="22" ry="26" fill="#1E293B" stroke="#60A5FA" stroke-width="2" />
+      <!-- Pointing Arm -->
+      <path d="M4 114 L-66 86 L-72 98 L0 132 Z" fill="#060E1F" stroke="#3B82F6" stroke-width="2" />
+    </g>
+
+    <!-- Speech Balloon 2 (Blue Keyword) -->
+    <g>
+      <path d="M582 40 C582 28 594 24 612 24 L904 24 C922 24 932 34 932 50 L932 114 C932 130 920 140 900 140 L852 140 L842 174 L824 140 L612 140 C594 140 582 130 582 112 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" stroke-linejoin="round" />
+      <text x="757" y="54" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="14.5" fill="#0F172A">IF THE <tspan fill="#3B82F6" font-weight="900">ONTOLOGICAL</tspan></text>
+      <text x="757" y="77" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="14.5" fill="#0F172A">PRECEDENT COLLAPSES,</text>
+      <text x="757" y="100" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="14.5" fill="#0F172A">NO SELFHOOD SURVIVES</text>
+      <text x="757" y="123" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="14.5" fill="#0F172A">THE AUDIT.</text>
+    </g>
+  </g>
+  <rect x="560" y="16" width="384" height="332" rx="4" fill="none" stroke="#E2E8F0" stroke-width="2.5" />
+
+  <!-- PANEL 3: Chronometer Fracture, SFX & Italic Caption -->
+  <g clip-path="url(#t4Clip3)">
+    <rect x="16" y="364" width="928" height="240" fill="url(#t4Bg3)" />
+
+    <!-- Speed Lines -->
+    <g stroke="#38BDF8" stroke-width="1" opacity="0.22">
+      <line x1="480" y1="484" x2="16" y2="380" />
+      <line x1="480" y1="484" x2="16" y2="472" />
+      <line x1="480" y1="484" x2="16" y2="572" />
+      <line x1="480" y1="484" x2="944" y2="384" />
+      <line x1="480" y1="484" x2="944" y2="486" />
+      <line x1="480" y1="484" x2="944" y2="594" />
+    </g>
+
+    <!-- Glowing Fractured Chronometer -->
+    <circle cx="480" cy="486" r="142" fill="url(#dialGlow)" />
+    <g transform="translate(480, 486)">
+      <circle cx="0" cy="0" r="82" fill="none" stroke="#BAE6FD" stroke-width="3" />
+      <circle cx="0" cy="0" r="64" fill="none" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 6" />
+      <line x1="0" y1="0" x2="0" y2="-52" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="0" y1="0" x2="38" y2="22" stroke="#FDE047" stroke-width="3" stroke-linecap="round" />
+      <path d="M-24 -76 L-4 -14 L18 14 L-8 78" fill="none" stroke="#EF4444" stroke-width="3" />
+    </g>
+
+    <!-- Archivist Silhouette Left -->
+    <g transform="translate(104, 412)">
+      <path d="M0 198 L24 88 C36 62 66 52 98 52 C128 52 154 68 164 102 L182 198 Z" fill="#070A12" stroke="#94A3B8" stroke-width="2" />
+      <ellipse cx="94" cy="34" rx="28" ry="30" fill="#0F172A" stroke="#CBD5E1" stroke-width="2" />
+      <!-- Glow Reflection on Face -->
+      <path d="M110 18 C122 24 124 44 114 56" fill="none" stroke="#7DD3FC" stroke-width="3" />
+    </g>
+
+    <!-- Electric SFX: KRRZZT -->
+    <g transform="translate(656, 466) rotate(-7)">
+      <text x="0" y="0" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-size="62" letter-spacing="2" fill="#0F172A" stroke="#0F172A" stroke-width="10" stroke-linejoin="round">KRRZZT</text>
+      <text x="0" y="0" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-size="62" letter-spacing="2" fill="#FDE047" stroke="#EF4444" stroke-width="2.5" stroke-linejoin="round">KRRZZT</text>
+    </g>
+
+    <!-- Italic Caption Box -->
+    <g>
+      <rect x="38" y="534" width="444" height="50" fill="#F8FAFC" stroke="#0F172A" stroke-width="3" />
+      <text x="260" y="566" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="18.5" fill="#0F172A">...A paradox cannot sign its own pardon.</text>
+    </g>
+  </g>
+  <rect x="16" y="364" width="928" height="240" rx="4" fill="none" stroke="#E2E8F0" stroke-width="2.5" />
+</svg>
